@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PostgreSQL | O Banco de Dados de Código Aberto Mais Avançado do Mundo</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;family=JetBrains+Mono:wght@400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface": "#f9f9ff",
+                      "outline-variant": "#c1c7d2",
+                      "inverse-on-surface": "#ecf0ff",
+                      "secondary-container": "#9dcefe",
+                      "on-surface-variant": "#414750",
+                      "tertiary-fixed-dim": "#ffb783",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-container-low": "#f1f3ff",
+                      "primary": "#004c7f",
+                      "secondary-fixed-dim": "#9acbfb",
+                      "surface-container-high": "#e3e8f9",
+                      "on-tertiary-fixed-variant": "#703700",
+                      "secondary-fixed": "#cde5ff",
+                      "surface-container": "#e8eeff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed-dim": "#9ccaff",
+                      "surface-bright": "#f9f9ff",
+                      "on-primary-fixed-variant": "#00497b",
+                      "outline": "#717881",
+                      "primary-container": "#0064a5",
+                      "tertiary-container": "#974d01",
+                      "surface-container-highest": "#dde2f3",
+                      "on-secondary-fixed-variant": "#0b4a73",
+                      "on-secondary": "#ffffff",
+                      "on-secondary-container": "#215881",
+                      "surface-dim": "#d4daea",
+                      "surface-variant": "#dde2f3",
+                      "error-container": "#ffdad6",
+                      "on-surface": "#161c27",
+                      "error": "#ba1a1a",
+                      "inverse-surface": "#2a303d",
+                      "surface-tint": "#0062a1",
+                      "on-error": "#ffffff",
+                      "on-secondary-fixed": "#001d32",
+                      "inverse-primary": "#9ccaff",
+                      "tertiary-fixed": "#ffdcc5",
+                      "tertiary": "#743900",
+                      "on-primary": "#ffffff",
+                      "secondary": "#2e628c",
+                      "primary-fixed": "#d0e4ff",
+                      "on-primary-fixed": "#001d35",
+                      "on-background": "#161c27",
+                      "on-primary-container": "#c5deff",
+                      "background": "#f9f9ff",
+                      "on-tertiary-container": "#ffd4b8",
+                      "on-error-container": "#93000a",
+                      "on-tertiary-fixed": "#301400"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "max-width": "1280px",
+                      "xl": "32px",
+                      "gutter": "24px",
+                      "lg": "24px",
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "margin-desktop": "48px",
+                      "sm": "8px",
+                      "md": "16px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "headline-lg": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "body-md": ["Inter"],
+                      "headline-xl": ["Inter"],
+                      "code-md": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "label-md": ["14px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-xl": ["60px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                      "code-md": ["14px", {"lineHeight": "22px", "fontWeight": "400"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hero-gradient { background: linear-gradient(135deg, #004c7f 0%, #336791 100%); }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .bento-card { transition: transform 0.3s ease, box-shadow 0.3s ease; border: 1px solid #e2e8f0; }
+        .bento-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0, 76, 127, 0.08); border-top: 2px solid #004c7f; }
+        .code-container { background: #1a202c; border-radius: 8px; padding: 16px; font-family: 'JetBrains Mono', monospace; }
+        .grid-bg { background-image: radial-gradient(circle, #004c7f 1px, transparent 1px); background-size: 30px 30px; opacity: 0.05; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300 ease-in-out">
+<div class="flex justify-between items-center max-w-7xl mx-auto px-6 md:px-12 py-4"><div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">database</span>
+<span class="text-headline-sm font-headline-xl tracking-tight text-primary text-xl">PostgreSQL</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-primary-container text-on-primary-container px-4 py-1.5 rounded-lg font-label-md text-sm hover:opacity-90 transition-all shadow-md">
+    Try Now
+  </button>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md font-label-md" href="#home">Home</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#about">Sobre</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#history">História</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#features">Características</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#comparison">Comparativo</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#market">Mercado</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#curiosities">Curiosidades</a>
+</div></div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen pt-24 flex items-center overflow-hidden bg-surface" id="home">
+<div class="absolute inset-0 grid-bg flex-col-reverse"></div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center relative z-10 flex-col-reverse">
+<div class="reveal">
+<h1 class="md:text-headline-xl font-headline-xl text-primary mb-6 text-3xl">
+                    PostgreSQL: O Banco de Dados de Código Aberto Mais Avançado do Mundo
+                </h1>
+<p class="text-body-lg text-on-surface-variant mb-8 max-w-lg">
+                    Confiabilidade extrema, extensibilidade sem limites e conformidade total com padrões SQL. A fundação sólida para as aplicações mais críticas do planeta.
+                </p>
+<div class="flex flex-wrap gap-4 justify-center">
+<button class="hero-gradient text-white px-8 py-4 rounded-lg font-label-md flex items-center gap-2 shadow-lg hover:scale-105 transition-transform">
+                        Começar Agora
+                        <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border-2 border-primary text-primary px-8 py-4 rounded-lg font-label-md hover:bg-primary/5 transition-all">
+                        Documentação
+                    </button>
+</div>
+</div>
+<div class="reveal relative">
+<div class="rounded-2xl overflow-hidden shadow-2xl transform rotate-1">
+<img alt="Data Infrastructure" class="w-full h-auto object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-jEeLEM5vmxNbVR1yCGvyG8JZfSAQtmDT4dJKkIw_d0qCVhaj0IASkqqCbKN9UPL8zLuRUJyyFhzQ2bJyFlOeYF0AXtHIuO7hKrcgwbUsZvKk-_VZu49wm1pBcwlg87SBcEZda8iB9wNUf0bLpR3eXNACHn1zfXJhAL97bhHPGAE2xN-tIDByqXBwO4psEPrseV8Pn-7wbeWEW-MGbSgiSWghvs5wh5WaSelcshnWyp_T0cF378S35Dl9_tcqf9qNLqj8GGmaFoMJ"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl border border-outline-variant/30 hidden md:block">
+<div class="flex items-center gap-4">
+<div class="bg-primary/10 p-3 rounded-lg">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+</div>
+<div>
+<p class="text-label-md font-bold text-primary">Uptime 99.99%</p>
+<p class="text-body-sm text-outline">Pronto para Enterprise</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- O que é -->
+<section class="py-24 bg-surface-container-low" id="about">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<div class="code-container shadow-2xl">
+<div class="flex gap-2 mb-4">
+<div class="w-3 h-3 rounded-full bg-red-500"></div>
+<div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+<div class="w-3 h-3 rounded-full bg-green-500"></div>
+</div>
+<pre class="text-primary-fixed-dim text-code-md"><code>CREATE TABLE developers (
+  id SERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  expertise JSONB,
+  loves_postgres BOOLEAN DEFAULT TRUE
+);
+
+INSERT INTO developers (name, expertise)
+VALUES ('Ana', '{"backend": "Node.js", "db": "Postgres"}');</code></pre>
+</div>
+</div>
+<div class="reveal">
+<span class="text-primary font-bold text-label-md uppercase tracking-widest mb-4 block">Sobre o Motor</span>
+<h2 class="text-headline-md font-headline-md text-on-surface mb-6">Um SGBD Objeto-Relacional Potente</h2>
+<p class="text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                        O PostgreSQL não é apenas um banco de dados relacional. Ele é um sistema de gerenciamento de banco de dados objeto-relacional (ORDBMS) que utiliza e estende a linguagem SQL combinada com muitos recursos que armazenam e escalam com segurança as cargas de trabalho de dados mais complicadas.
+                    </p>
+<p class="text-body-md text-on-surface-variant mb-8 leading-relaxed">
+                        Ele é open source há mais de 35 anos, com uma arquitetura comprovada que conquistou uma forte reputação de confiabilidade, robustez de recursos e desempenho.
+                    </p>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-body-sm font-bold">ACID Compliant</span>
+</div>
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="text-body-sm font-bold">Multi-Version Concurrency</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- História Timeline -->
+<section class="py-24 bg-surface" id="history">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="text-center mb-16 reveal">
+<h2 class="text-headline-md font-headline-md text-primary mb-4">A Jornada da Excelência</h2>
+<div class="h-1 w-20 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="relative reveal">
+<div class="absolute left-4 md:left-1/2 -translate-x-1/2 h-full w-0.5 bg-outline-variant/30"></div>
+<div class="space-y-12"><!-- 1986 -->
+<div class="relative flex md:justify-start items-center pl-10 md:pl-0">
+<div class="md:w-1/2 md:pr-12 md:text-right w-full">
+<div class="bento-card bg-white p-6 rounded-xl">
+<span class="text-primary font-bold text-headline-sm">1986</span>
+<h3 class="text-body-lg font-bold my-2">Projeto POSTGRES</h3>
+<p class="text-body-sm text-on-surface-variant">Liderado por Michael Stonebraker na UC Berkeley, o projeto visava suceder o Ingres.</p>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+</div>
+<!-- 1996 -->
+<div class="relative flex md:justify-end items-center pl-10 md:pl-0">
+<div class="md:w-1/2 md:pl-12 w-full">
+<div class="bento-card bg-white p-6 rounded-xl">
+<span class="text-primary font-bold text-headline-sm">1996</span>
+<h3 class="text-body-lg font-bold my-2">Renascimento Open Source</h3>
+<p class="text-body-sm text-on-surface-variant">O projeto torna-se PostgreSQL 6.0, marcando o início da comunidade open source global.</p>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+</div>
+<!-- 2024 -->
+<div class="relative flex md:justify-start items-center pl-10 md:pl-0">
+<div class="md:w-1/2 md:pr-12 md:text-right w-full">
+<div class="bento-card bg-white p-6 rounded-xl">
+<span class="text-primary font-bold text-headline-sm">Hoje</span>
+<h3 class="text-body-lg font-bold my-2">Padrão de Ouro</h3>
+<p class="text-body-sm text-on-surface-variant">Referência mundial em performance e segurança, eleito repetidamente "Banco de Dados do Ano".</p>
+</div>
+</div>
+<div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-white"></div>
+</div></div>
+</div>
+</div>
+</section>
+<!-- Características (Bento Grid) -->
+<section class="py-24 bg-surface-container-low" id="features">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<h2 class="text-headline-md font-headline-md text-primary mb-12 text-center reveal">Características Fundamentais</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+<div class="bento-card bg-white p-8 rounded-2xl md:col-span-2">
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">extension</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Extensibilidade Ilimitada</h3>
+<p class="text-body-md text-on-surface-variant">
+                        Crie seus próprios tipos de dados, funções personalizadas e suporte para linguagens como Python, Java e C++ diretamente no banco. O PostgreSQL se adapta à sua regra de negócio, não o contrário.
+                    </p>
+</div>
+<div class="bento-card bg-primary-container p-8 rounded-2xl text-on-primary-container">
+<span class="material-symbols-outlined text-4xl mb-4">shield</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Confiabilidade</h3>
+<p class="text-body-sm opacity-90">
+                        Integridade de dados rigorosa através de WAL (Write Ahead Logging) e conformidade ACID nativa.
+                    </p>
+</div>
+<div class="bento-card bg-white p-8 rounded-2xl">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">terminal</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">SQL Padrão</h3>
+<p class="text-body-sm text-on-surface-variant">
+                        O motor SQL mais compatível com o padrão ISO/IEC 9075, garantindo portabilidade.
+                    </p>
+</div>
+<div class="bento-card bg-white p-8 rounded-2xl md:col-span-2">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">group</span>
+<h3 class="text-headline-sm font-headline-sm mb-4">Concorrência Robusta</h3>
+<p class="text-body-md text-on-surface-variant">
+                        O MVCC (Multi-Version Concurrency Control) permite que múltiplos usuários acessem os dados simultaneamente sem travamentos ou degradação de performance.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Vantagens/Desvantagens -->
+<section class="py-24 bg-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<div class="grid md:grid-cols-2 gap-12 reveal">
+<div class="space-y-6">
+<h3 class="text-headline-sm font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600">trending_up</span> Vantagens
+                    </h3>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 rounded-xl bg-green-50 border border-green-100">
+<span class="font-bold text-green-700">01</span>
+<p class="text-body-md text-on-surface-variant">Open source verdadeiro: sem custos de licenciamento abusivos.</p>
+</div>
+<div class="flex gap-4 p-4 rounded-xl bg-green-50 border border-green-100">
+<span class="font-bold text-green-700">02</span>
+<p class="text-body-md text-on-surface-variant">Ecossistema gigante de ferramentas e plugins (PostGIS, TimescaleDB).</p>
+</div>
+<div class="flex gap-4 p-4 rounded-xl bg-green-50 border border-green-100">
+<span class="font-bold text-green-700">03</span>
+<p class="text-body-md text-on-surface-variant">Segurança de nível bancário com suporte a SSL, GSSAPI e Kerberos.</p>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<h3 class="text-headline-sm font-headline-sm text-error flex items-center gap-2">
+<span class="material-symbols-outlined">warning</span> Pontos de Atenção
+                    </h3>
+<div class="space-y-4">
+<div class="flex gap-4 p-4 rounded-xl bg-red-50 border border-red-100">
+<span class="font-bold text-error">01</span>
+<p class="text-body-md text-on-surface-variant">Curva de aprendizado inicial pode ser mais íngreme que MySQL.</p>
+</div>
+<div class="flex gap-4 p-4 rounded-xl bg-red-50 border border-red-100">
+<span class="font-bold text-error">02</span>
+<p class="text-body-md text-on-surface-variant">Exige tunning mais refinado para cargas de escrita extremas.</p>
+</div>
+<div class="flex gap-4 p-4 rounded-xl bg-red-50 border border-red-100">
+<span class="font-bold text-error">03</span>
+<p class="text-body-md text-on-surface-variant">Consumo de memória por conexão é superior a sistemas leves.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Comparativo -->
+<section class="py-24 bg-surface-container-low" id="comparison">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+<h2 class="text-headline-md font-headline-md text-primary mb-12 text-center reveal">PostgreSQL vs Outros</h2>
+<div class="overflow-x-auto reveal"><div class="overflow-x-auto pb-4 scrollbar-hide">
+<table class="w-full text-left border-collapse bg-white rounded-2xl overflow-hidden shadow-xl min-w-[600px]">
+<thead class="bg-primary text-white">
+<tr>
+<th class="p-4 md:p-6 font-headline-sm text-xs md:text-label-md">Característica</th>
+<th class="p-4 md:p-6 font-headline-sm text-xs md:text-label-md">PostgreSQL</th>
+<th class="p-4 md:p-6 font-headline-sm text-xs md:text-label-md">MySQL</th>
+<th class="p-4 md:p-6 font-headline-sm text-xs md:text-label-md">Oracle</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 text-sm md:text-base">
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-4 md:p-6 font-bold">Modelo de Dados</td>
+<td class="p-4 md:p-6">Objeto-Relacional</td>
+<td class="p-4 md:p-6">Relacional Puro</td>
+<td class="p-4 md:p-6">Multimodelo</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-4 md:p-6 font-bold">Licenciamento</td>
+<td class="p-4 md:p-6 text-green-600 font-bold">Grátis (PostgreSQL)</td>
+<td class="p-4 md:p-6">Freemium (GPL)</td>
+<td class="p-4 md:p-6 text-error">Pago (Proprietário)</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-4 md:p-6 font-bold">Complexidade SQL</td>
+<td class="p-4 md:p-6">Extrema (CTE, Window Fn)</td>
+<td class="p-4 md:p-6">Média</td>
+<td class="p-4 md:p-6">Alta</td>
+</tr>
+<tr class="hover:bg-surface-container transition-colors">
+<td class="p-4 md:p-6 font-bold">Suporte JSON</td>
+<td class="p-4 md:p-6">Nativo (JSONB / Indexável)</td>
+<td class="p-4 md:p-6">Básico</td>
+<td class="p-4 md:p-6">Bom</td>
+</tr>
+</tbody>
+</table>
+</div></div>
+</div>
+</section>
+<!-- Mercado -->
+<section class="py-24 bg-surface" id="market">
+<div class="max-w-7xl mx-auto px-6 md:px-12 text-center reveal">
+<h2 class="text-headline-md font-headline-md text-primary mb-12">Quem Confia no PostgreSQL</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center opacity-70">
+<div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/20 hover:scale-105 transition-transform">
+<p class="font-bold text-on-surface-variant">Netflix</p>
+</div>
+<div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/20 hover:scale-105 transition-transform">
+<p class="font-bold text-on-surface-variant">Instagram</p>
+</div>
+<div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/20 hover:scale-105 transition-transform">
+<p class="font-bold text-on-surface-variant">Spotify</p>
+</div>
+<div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/20 hover:scale-105 transition-transform">
+<p class="font-bold text-on-surface-variant">Reddit</p>
+</div>
+<div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/20 hover:scale-105 transition-transform">
+<p class="font-bold text-on-surface-variant">Skype</p>
+</div>
+<div class="p-4 bg-white rounded-xl shadow-sm border border-outline-variant/20 hover:scale-105 transition-transform">
+<p class="font-bold text-on-surface-variant">Uber</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Curiosidades -->
+<section class="py-24 bg-primary text-white overflow-hidden relative" id="curiosities">
+<div class="absolute right-0 top-0 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[300px]" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+<h2 class="text-headline-md font-headline-md mb-12 text-center reveal">Curiosidades e Origens</h2>
+<div class="grid md:grid-cols-2 gap-12 reveal">
+<div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20">
+<h3 class="text-headline-sm font-headline-sm mb-4">Por que o Elefante?</h3>
+<p class="text-body-md opacity-90 leading-relaxed">
+                        O mascote, chamado <strong>Slonik</strong> (diminutivo russo para elefante), foi escolhido porque, assim como os elefantes têm memória lendária, o PostgreSQL nunca esquece seus dados. Ele simboliza força, sabedoria e durabilidade.
+                    </p>
+</div>
+<div class="bg-white/10 backdrop-blur-md p-8 rounded-2xl border border-white/20">
+<h3 class="text-headline-sm font-headline-sm mb-4">O Nome Original: Ingres</h3>
+<p class="text-body-md opacity-90 leading-relaxed">
+                        O projeto começou como "POST-gres", significando "Depois do Ingres". O Ingres foi o primeiro projeto de Michael Stonebraker. Mais tarde, com o suporte a SQL adicionado, o nome evoluiu para o que conhecemos hoje.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-inverse-surface text-inverse-on-surface">
+<div class="max-w-7xl mx-auto px-6 md:px-12 py-16 flex flex-col justify-between items-center gap-12">
+<div class="flex flex-col items-center md:items-start">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary-fixed text-3xl">database</span>
+<span class="text-headline-sm font-headline-sm text-surface">PostgreSQL</span>
+</div>
+<p class="text-body-sm text-outline-variant max-w-xs text-center md:text-left">
+                    O banco de dados open source mais avançado do mundo. Desenvolvido e mantido por uma comunidade global.
+                </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-outline-variant hover:text-primary-fixed-dim transition-colors text-label-md font-label-md" href="#">Documentation</a>
+<a class="text-outline-variant hover:text-primary-fixed-dim transition-colors text-label-md font-label-md" href="#">Community</a>
+<a class="text-outline-variant hover:text-primary-fixed-dim transition-colors text-label-md font-label-md" href="#">License</a>
+<a class="text-outline-variant hover:text-primary-fixed-dim transition-colors text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-outline-variant hover:text-primary-fixed-dim transition-colors text-label-md font-label-md" href="#">Contact</a>
+</div>
+<div class="text-center md:text-right">
+<p class="text-label-md font-label-md text-outline-variant">
+                    © 2024 PostgreSQL Foundation. <br/>
+<span class="opacity-60">Made with Precision.</span>
+</p>
+</div>
+</div>
+</footer>
+<script>
+        // Reveal on scroll logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Smooth scroll active link update
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (pageYOffset >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+                link.classList.add('text-on-surface-variant');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.remove('text-on-surface-variant');
+                    link.classList.add('text-primary', 'font-bold', 'border-b-2', 'border-primary');
+                }
+            });
+        });
+    </script>
+</body></html>
